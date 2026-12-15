@@ -9,7 +9,7 @@
 Uhhh...
 RechnungsCheck verifies incoming supplier invoices right on your own PC—no cloud uploads, no API keys, no per-invoice fees, and originals in `inbox/` are never modified.
 
-And the thing also:
+And the UI also:
 ![RechnungsCheck Web UI](docs/screenshot.png)
 Yeah
 ---
