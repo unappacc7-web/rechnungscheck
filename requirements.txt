@@ -1,0 +1,7 @@
+pydantic>=2.5
+schwifty>=2024.1
+python-stdnum>=1.19
+defusedxml>=0.7
+pypdf>=4.0
+pytest>=8
+reportlab>=4

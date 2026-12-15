@@ -1,0 +1,38 @@
+[project]
+name = "rechnungscheck"
+version = "0.3.1"
+description = "100% local, deterministic-first checker for German B2B invoices (ZUGFeRD, Factur-X, XRechnung, PDF) and delivery notes"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["invoice", "rechnung", "e-rechnung", "zugferd", "factur-x", "xrechnung", "germany", "b2b", "gdpr", "local"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = ["pydantic>=2.5", "schwifty>=2024.1", "python-stdnum>=1.19", "defusedxml>=0.7", "pypdf>=4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "reportlab>=4"]
+ocr = ["pytesseract>=0.3.10", "pypdfium2>=4.25", "Pillow>=10"]
+
+[project.scripts]
+rechnungscheck = "docpipe.cli:main"
+docpipe = "docpipe.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

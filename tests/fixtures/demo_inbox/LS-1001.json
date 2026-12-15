@@ -1,0 +1,17 @@
+{
+  "doc_type": "delivery_note",
+  "note_number": "LS-1001",
+  "po_number": "PO-4711",
+  "supplier_name": "Muster Bau GmbH",
+  "date": "2026-11-28",
+  "lines": [
+    {
+      "sku": "A-100",
+      "quantity_delivered": "100"
+    },
+    {
+      "sku": "B-200",
+      "quantity_delivered": "10"
+    }
+  ]
+}
