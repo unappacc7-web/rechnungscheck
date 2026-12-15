@@ -1,5 +1,5 @@
 # RechnungsCheck program (incredible)
-
+[![Tests](https://github.com/unappacc7-web/rechnungscheck/actions/workflows/ci.yml/badge.svg)](https://github.com/unappacc7-web/rechnungscheck/actions/workflows/ci.yml)
 **A 100% local, deterministic-first checker for German B2B invoices (ZUGFeRD, Factur-X, XRechnung & plain PDFs) and delivery notes (*Lieferscheine*).**
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
