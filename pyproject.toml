@@ -1,6 +1,6 @@
 [project]
 name = "rechnungscheck"
-version = "0.3.1"
+version = "0.3.2"
 description = "100% local, deterministic-first checker for German B2B invoices (ZUGFeRD, Factur-X, XRechnung, PDF) and delivery notes"
 readme = "README.md"
 license = "MIT"
@@ -21,6 +21,7 @@ dependencies = ["pydantic>=2.5", "schwifty>=2024.1", "python-stdnum>=1.19", "def
 [project.optional-dependencies]
 dev = ["pytest>=8", "reportlab>=4"]
 ocr = ["pytesseract>=0.3.10", "pypdfium2>=4.25", "Pillow>=10"]
+build = ["pyinstaller>=6.10"]
 
 [project.scripts]
 rechnungscheck = "docpipe.cli:main"

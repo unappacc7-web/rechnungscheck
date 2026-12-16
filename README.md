@@ -1,17 +1,16 @@
-# RechnungsCheck program (incredible)
-[![Tests](https://github.com/unappacc7-web/rechnungscheck/actions/workflows/ci.yml/badge.svg)](https://github.com/unappacc7-web/rechnungscheck/actions/workflows/ci.yml)
+# RechnungsCheck
+
 **A 100% local, deterministic-first checker for German B2B invoices (ZUGFeRD, Factur-X, XRechnung & plain PDFs) and delivery notes (*Lieferscheine*).**
 
+[![Tests](https://github.com/unappacc7-web/rechnungscheck/actions/workflows/ci.yml/badge.svg)](https://github.com/unappacc7-web/rechnungscheck/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![100% Local](https://img.shields.io/badge/privacy-100%25%20local%20%2F%20no%20cloud-brightgreen)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-Uhhh...
 RechnungsCheck verifies incoming supplier invoices right on your own PC—no cloud uploads, no API keys, no per-invoice fees, and originals in `inbox/` are never modified.
 
-And the UI also:
 ![RechnungsCheck Web UI](docs/screenshot.png)
-Yeah
+
 ---
 
 ## Why RechnungsCheck?
@@ -30,21 +29,24 @@ Yeah
 
 ---
 
-## Quick Start (Windows — One Click)
+## Quick Start (Windows — Standalone `.exe`, No Python Required)
 
-Requires **Python 3.10+** installed with **"Add Python to PATH"** checked.
-
-1. Download or clone this repository (e.g. into `C:\Projects\rechnungscheck`).
-2. Double-click **`start.bat`**.
-   * On the first run, it automatically creates `.venv`, installs dependencies, runs the 210-test self-check, and opens the local web UI at `http://127.0.0.1:8765`.
-3. In the browser UI:
-   * Click **Load Demo Invoices** to test immediately on built-in synthetic invoices, or **drag and drop** PDFs / XMLs / delivery-note JSONs.
-   * Filter by search term, status, or issue code; inspect parsed totals and click any filename to preview it locally.
-   * Click **Approve & Export**, **Reject**, **Approve All Clean**, or **Reject Filtered**, then download CSV/JSON files from the **Exports** tab.
+1. Go to [**Releases**](https://github.com/unappacc7-web/rechnungscheck/releases/latest) and download **`RechnungsCheck.exe`**.
+2. Place `RechnungsCheck.exe` in its own folder (e.g., `C:\RechnungsCheck\`) and double-click it.
+   * *Note on Windows SmartScreen:* Because this is an unsigned open-source executable built automatically via GitHub Actions, Windows may show *"Windows protected your PC"*. Click **More info -> Run anyway** (you can also verify the file against the published `.sha256` checksum or run from source below).
+3. Your browser opens automatically at `http://127.0.0.1:8765`, and `inbox/` + `output/` folders are created next to the `.exe`.
+   * Click **Load Demo Invoices** to try built-in synthetic invoices immediately, or **drag and drop** your own PDFs / XMLs / delivery-note JSONs.
+   * Close the console window (or press `Ctrl+C`) to stop the server.
 
 ---
 
-## Quick Start (Command Line — Windows / macOS / Linux)
+## Quick Start (From Source — Windows / macOS / Linux)
+
+**Windows (one-click with Python 3.10+):**
+1. Clone or download this repository and double-click **`start.bat`**.
+2. First launch creates `.venv`, installs dependencies, runs the self-test suite, and opens the local web UI.
+
+**Command Line (Windows / macOS / Linux):**
 
 ```bash
 python -m venv .venv
@@ -52,7 +54,7 @@ python -m venv .venv
 # macOS/Linux:
 .venv/bin/pip install -e ".[dev]"
 
-pytest -q                         # 210 passing tests
+pytest -q                         # automated test suite
 rechnungscheck serve              # launch local browser UI (http://127.0.0.1:8765)
 rechnungscheck demo               # run CLI demo on built-in synthetic documents
 ```
@@ -69,7 +71,7 @@ rechnungscheck run --ocr                          # optional local Tesseract OCR
 rechnungscheck run --llm                          # optional local Ollama fallback (qwen3.5:9b)
 ```
 
-*(Note: `docpipe` is also kept as a CLI alias.)*
+*(Note: `docpipe` is also kept as a CLI alias. You can build the Windows `.exe` locally anytime with `pip install -e ".[build]"` followed by `python scripts/build_exe.py`.)*
 
 ---
 
@@ -77,7 +79,7 @@ rechnungscheck run --llm                          # optional local Ollama fallba
 
 ### Local OCR for Scanned PDFs & Photos
 1. Install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) with the German (`deu`) language pack and ensure `tesseract` is on your PATH.
-2. Install the optional OCR extras:
+2. When running from source, install the optional OCR extras:
    ```bash
    pip install -e ".[ocr]"
    ```
@@ -115,8 +117,15 @@ Tested on a 999-file batch (997 PDFs, 1 PNG, 1 README) with disk-backed SQLite:
 
 ```text
 rechnungscheck/
-  setup.bat / start.bat        Windows one-click setup & browser UI launcher
+  setup.bat / start.bat        Windows one-click setup & browser UI launcher (from source)
+  .github/workflows/           Automated CI tests (Windows + Linux) & Windows .exe release builder
+  scripts/
+    build_exe.py               Reproducible PyInstaller Windows .exe builder + SHA-256 generator
+    smoke_test_exe.py          End-to-end smoke test of the frozen executable
+    evaluate_corpus.py         Public ZUGFeRD/XRechnung corpus evaluator
+    benchmark_text_reader.py   Plain-PDF text reader benchmark
   src/docpipe/
+    launcher.py                Standalone executable entry point (double-click -> browser UI)
     models.py                  Pydantic v2 contracts & Decimal money types
     config.py                  Tolerances, VAT rates, Ollama & server settings
     ingest/                    Read-only SHA-256, PDF text/lazy layout, optional Tesseract OCR
@@ -127,8 +136,7 @@ rechnungscheck/
     pipeline.py                Batch orchestrator & trust policy
     web.py                     Zero-dependency local web UI & JSON API (127.0.0.1)
     cli.py                     CLI commands (run | review | demo | serve)
-  tests/                       210 automated tests across 16 suites
-  scripts/                     Public corpus evaluator & text-reader benchmark
+  tests/                       Automated test suite across 17 suites
 ```
 
 ---

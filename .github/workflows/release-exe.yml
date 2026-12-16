@@ -1,0 +1,53 @@
+name: Build Windows EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,build]"
+
+      - name: Run unit test suite
+        run: pytest -q
+
+      - name: Build standalone RechnungsCheck.exe
+        run: python scripts/build_exe.py
+
+      - name: Smoke-test frozen RechnungsCheck.exe
+        run: python scripts/smoke_test_exe.py dist\RechnungsCheck.exe
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RechnungsCheck-windows-x64
+          path: |
+            dist/RechnungsCheck.exe
+            dist/RechnungsCheck.exe.sha256
+
+      - name: Attach EXE to GitHub Release (tag pushes only)
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          working_directory: dist
+          files: |
+            RechnungsCheck.exe
+            RechnungsCheck.exe.sha256

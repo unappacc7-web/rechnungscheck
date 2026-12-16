@@ -384,7 +384,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 </head>
 <body>
 <header>
-  <h1>RechnungsCheck <span class="pill" id="ver">v0.3.1</span> <span class="pill on">100% Local</span></h1>
+  <h1>RechnungsCheck <span class="pill" id="ver">v0.3.2</span> <span class="pill on">100% Local</span></h1>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <span class="pill" id="pill-ocr">OCR: checking...</span>
     <span class="pill" id="pill-llm">Ollama: checking...</span>

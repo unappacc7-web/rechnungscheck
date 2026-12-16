@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ==================================================
-echo  RechnungsCheck v0.3.1 - First-Time Local Setup
+echo  RechnungsCheck v0.3.2 - First-Time Local Setup
 echo ==================================================
 echo.
 

@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
-from . import config
+from . import __version__, config
 from .export import export_approved, export_decisions, export_review_queue
 from .models import Decision, Extraction, Reason, Status
 from .pipeline import collect_files, process_batch
@@ -140,6 +140,7 @@ def _review(args) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="rechnungscheck")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="process every supported file in the inbox (originals are never modified)")
     r.add_argument("--inbox", type=Path, default=Path("inbox"))
