@@ -108,7 +108,7 @@ def main() -> int:
     # 4. Local web server (`serve --no-browser`)
     port = free_port()
     base = f"http://127.0.0.1:{port}"
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         proc = subprocess.Popen(
             [str(exe), "serve", "--no-browser", "--host", "127.0.0.1", "--port", str(port),
              "--inbox", str(Path(td) / "inbox"), "--out", str(Path(td) / "output")],
@@ -141,6 +141,8 @@ def main() -> int:
                 assert resp.status == 200 and demo["approved"] == 6 and demo["rejected"] == 3
             print(f"[4] Web UI smoke test passed on {base} (demo: 6 approved, 1 review, 3 rejected)")
         finally:
+            if sys.platform == 'win32':
+                subprocess.run(['taskkill', '/F', '/T', '/PID', str(proc.pid)], capture_output=True)
             proc.terminate()
             try:
                 proc.wait(timeout=10)
