@@ -13,7 +13,7 @@ RechnungsCheck verifies incoming supplier invoices right on your own PC—no clo
 
 ---
 
-## Why RechnungsCheck?
+## Advantages
 
 * **100% offline & GDPR-friendly:** Runs strictly on `127.0.0.1` with zero external network calls.
 * **Deterministic math first (`Decimal` only):** Recomputes line totals, allowances/charges, mixed 19% / 7% / 0% VAT breakdowns, gross totals, and payable amounts without floating-point errors.
